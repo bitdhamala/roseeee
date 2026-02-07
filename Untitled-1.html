@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Rose Day ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-red: #ff6b9d;
+            --rose-pink: #ffc2d1;
+            --cream: #fff5f7;
+            --rose-dark: #c9184a;
+            --petal-pink: #ffb3c6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #ffe5ec 100%);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .dancing-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Floating petals background */
+        .petal {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(ellipse at center, var(--rose-pink) 0%, var(--petal-pink) 100%);
+            border-radius: 50% 0 50% 0;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: float-down linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes float-down {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Header animation */
+        .header-text {
+            animation: fadeInScale 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(-20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Rose card */
+        .rose-card {
+            animation: riseUp 0.8s ease-out forwards;
+            animation-delay: 0.5s;
+            opacity: 0;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.85);
+            border: 3px solid var(--rose-pink);
+            box-shadow: 0 20px 60px rgba(255, 107, 157, 0.3);
+        }
+
+        @keyframes riseUp {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Interactive rose */
+        .rose {
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+
+        .rose:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .rose.bloomed {
+            animation: bloom 0.6s ease-out forwards;
+        }
+
+        @keyframes bloom {
+            0% {
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.3) rotate(10deg);
+            }
+            100% {
+                transform: scale(1.1) rotate(0deg);
+            }
+        }
+
+        /* Heart burst */
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: heartBurst 1.5s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes heartBurst {
+            0% {
+                opacity: 1;
+                transform: scale(0) translate(0, 0);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.5) translate(var(--tx), var(--ty));
+            }
+        }
+
+        /* Message card */
+        .message-card {
+            animation: slideIn 0.8s ease-out forwards;
+            animation-delay: 1s;
+            opacity: 0;
+        }
+
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Pulse glow */
+        .glow-pulse {
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(255, 107, 157, 0.8);
+            }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkleAnim 1.5s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes sparkleAnim {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Button hover */
+        .love-button {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .love-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .love-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.5);
+        }
+
+        /* Counter animation */
+        .counter-animate {
+            animation: counterPop 0.5s ease-out;
+        }
+
+        @keyframes counterPop {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.3);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating petals background -->
+    <div id="petals-container"></div>
+
+    <!-- Main content -->
+    <div class="relative z-10 min-h-screen flex flex-col items-center justify-center p-4">
+        
+        <!-- Header -->
+        <div class="header-text text-center mb-8">
+            <h1 class="dancing-script text-6xl md:text-8xl font-bold mb-4" style="color: var(--rose-dark);">
+                Happy Rose Day! 🌹
+            </h1>
+            <p class="text-xl md:text-2xl" style="color: var(--rose-red);">
+                To the most beautiful rose in my garden
+            </p>
+        </div>
+
+        <!-- Main rose card -->
+        <div class="rose-card rounded-3xl p-8 md:p-12 max-w-2xl w-full mb-6 relative">
+            <!-- Sparkles -->
+            <div class="sparkle" style="top: 10%; left: 15%; animation-delay: 0s;"></div>
+            <div class="sparkle" style="top: 20%; right: 20%; animation-delay: 0.5s;"></div>
+            <div class="sparkle" style="bottom: 15%; left: 25%; animation-delay: 1s;"></div>
+            <div class="sparkle" style="bottom: 25%; right: 15%; animation-delay: 1.5s;"></div>
+
+            <div class="text-center mb-8">
+                <div class="text-8xl mb-6 rose" id="mainRose">🌹</div>
+                <h2 class="dancing-script text-4xl md:text-5xl mb-4" style="color: var(--rose-dark);">
+                    Click the rose!
+                </h2>
+                <p class="text-lg" style="color: var(--rose-red);">
+                    Every click sends you a virtual rose with all my love
+                </p>
+            </div>
+
+            <!-- Rose counter -->
+            <div class="text-center py-6 px-8 rounded-2xl glow-pulse" style="background: linear-gradient(135deg, var(--rose-pink) 0%, var(--petal-pink) 100%);">
+                <p class="text-lg mb-2 font-semibold" style="color: var(--rose-dark);">Roses Given Today:</p>
+                <p class="text-5xl font-bold counter-number dancing-script" id="roseCounter" style="color: var(--rose-dark);">0</p>
+            </div>
+        </div>
+
+        <!-- Love message card -->
+        <div class="message-card rounded-3xl p-8 max-w-2xl w-full" style="background: rgba(255, 255, 255, 0.9); border: 3px solid var(--rose-pink);">
+            <h3 class="dancing-script text-3xl md:text-4xl mb-4 text-center" style="color: var(--rose-dark);">
+                A Message for You 💕
+            </h3>
+            <div class="space-y-4 text-center" style="color: var(--rose-red);">
+                <p class="text-lg leading-relaxed">
+                    Just like roses bloom in the garden, you make my life bloom with happiness and joy.
+                </p>
+                <p class="text-lg leading-relaxed">
+                    Every moment with you is as precious as the most beautiful rose.
+                </p>
+                <p class="dancing-script text-2xl mt-6 font-bold" style="color: var(--rose-dark);">
+                    I love you! 🌹❤️
+                </p>
+            </div>
+
+            <!-- Fun button -->
+            <div class="mt-8 text-center">
+                <button id="surpriseBtn" class="love-button px-8 py-4 rounded-full text-white font-bold text-lg relative z-10" style="background: linear-gradient(135deg, var(--rose-red) 0%, var(--rose-dark) 100%);">
+                    Click for a Surprise! ✨
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center opacity-70" style="color: var(--rose-dark);">
+            <p class="dancing-script text-xl">Made with 💕 just for you</p>
+        </div>
+    </div>
+
+    <script>
+        // Create floating petals
+        function createPetals() {
+            const container = document.getElementById('petals-container');
+            const petalCount = 20;
+
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                petal.style.animationDelay = Math.random() * 5 + 's';
+                petal.style.width = (Math.random() * 15 + 10) + 'px';
+                petal.style.height = petal.style.width;
+                container.appendChild(petal);
+            }
+        }
+
+        createPetals();
+
+        // Rose click interaction
+        const mainRose = document.getElementById('mainRose');
+        const roseCounter = document.getElementById('roseCounter');
+        let count = 0;
+
+        mainRose.addEventListener('click', function(e) {
+            count++;
+            roseCounter.textContent = count;
+            roseCounter.classList.add('counter-animate');
+            setTimeout(() => roseCounter.classList.remove('counter-animate'), 500);
+
+            // Bloom animation
+            this.classList.add('bloomed');
+            setTimeout(() => this.classList.remove('bloomed'), 600);
+
+            // Create heart burst
+            createHeartBurst(e.clientX, e.clientY);
+        });
+
+        function createHeartBurst(x, y) {
+            const hearts = ['❤️', '💕', '💖', '💗', '💝'];
+            const heartCount = 5;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = x + 'px';
+                heart.style.top = y + 'px';
+                
+                const angle = (Math.PI * 2 * i) / heartCount;
+                const distance = 100;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                heart.style.setProperty('--tx', tx + 'px');
+                heart.style.setProperty('--ty', ty + 'px');
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 1500);
+            }
+        }
+
+        // Surprise button
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const surpriseMessages = [
+            "You're my favorite person in the whole world! 🌹",
+            "Your smile brightens my day like sunshine! ☀️",
+            "Thank you for being amazing! 💖",
+            "You make every day feel like Rose Day! 🌹",
+            "I'm so lucky to have you! 🍀",
+            "You're prettier than all the roses combined! 🌹",
+            "My heart blooms when I think of you! 💝",
+            "You're my forever Valentine! 💕"
+        ];
+
+        surpriseBtn.addEventListener('click', function() {
+            const message = surpriseMessages[Math.floor(Math.random() * surpriseMessages.length)];
+            
+            // Create floating message
+            const msgElement = document.createElement('div');
+            msgElement.textContent = message;
+            msgElement.className = 'dancing-script';
+            msgElement.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-size: 2rem;
+                color: var(--rose-dark);
+                background: rgba(255, 255, 255, 0.95);
+                padding: 2rem 3rem;
+                border-radius: 2rem;
+                border: 3px solid var(--rose-pink);
+                z-index: 1000;
+                animation: fadeInScale 0.5s ease-out;
+                box-shadow: 0 20px 60px rgba(255, 107, 157, 0.4);
+                text-align: center;
+                max-width: 80%;
+            `;
+            
+            document.body.appendChild(msgElement);
+            
+            // Create confetti hearts
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createHeartBurst(x, y);
+                }, i * 50);
+            }
+            
+            setTimeout(() => {
+                msgElement.style.animation = 'fadeInScale 0.5s ease-out reverse';
+                setTimeout(() => msgElement.remove(), 500);
+            }, 3000);
+        });
+
+        // Add extra petals when hovering over rose
+        mainRose.addEventListener('mouseenter', function() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const container = document.getElementById('petals-container');
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    petal.style.left = (mainRose.offsetLeft + Math.random() * 100) + 'px';
+                    petal.style.animationDuration = '3s';
+                    container.appendChild(petal);
+                    setTimeout(() => petal.remove(), 3000);
+                }, i * 100);
+            }
+        });
+    </script>
+</body>
+</html>
